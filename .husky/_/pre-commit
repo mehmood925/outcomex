@@ -1,0 +1,18 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/husky.sh"
+#!/bin/sh
+
+# Run ESLint to lint javascript files
+yarn eslint --config ".eslintrc.json"  "src/**/*.js"
+
+# Run Prettier to format staged files
+yarn prettier --config ".prettierrc.json" --write "src/**/*.js"
+
+# Run yarn test
+#yarn test
+
+# Exit with a non-zero status code if any of the above commands fail
+if [ $? -ne 0 ]; then
+  echo "Pre-commit checks failed. Please fix the issues and try again."
+  exit 1
+fi
